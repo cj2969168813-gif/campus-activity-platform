@@ -1,0 +1,27 @@
+# Java
+backend/target/
+*.class
+*.jar
+*.war
+.idea/
+*.iml
+
+# Node
+web/node_modules/
+web/dist/
+web/.vite/
+
+# Miniprogram
+miniprogram/src/package.nw/
+miniprogram/src/package-tmp/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Database
+*.db
+*.sqlite

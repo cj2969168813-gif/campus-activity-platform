@@ -1,0 +1,55 @@
+<view class="container">
+  <!-- 筛选tabs -->
+  <view class="filter-tabs">
+    <view class="tab-item {{currentStatus === '' ? 'active' : ''}}" bindtap="onTabChange" data-status="">全部</view>
+    <view class="tab-item {{currentStatus === '1' ? 'active' : ''}}" bindtap="onTabChange" data-status="1">已报名</view>
+    <view class="tab-item {{currentStatus === '2' ? 'active' : ''}}" bindtap="onTabChange" data-status="2">已签到</view>
+    <view class="tab-item {{currentStatus === '3' ? 'active' : ''}}" bindtap="onTabChange" data-status="3">已取消</view>
+  </view>
+
+  <!-- 报名列表 -->
+  <view class="reg-list" wx:if="{{registrations.length > 0}}">
+    <view class="reg-card" wx:for="{{registrations}}" wx:key="id">
+      <view class="reg-header">
+        <view class="reg-activity-title">{{item.activityTitle || '活动 #' + item.activityId}}</view>
+        <view class="reg-status status-{{item.status}}">{{getStatusText(item.status)}}</view>
+      </view>
+
+      <view class="reg-info-grid">
+        <view class="info-cell">
+          <text class="cell-icon">📅</text>
+          <text class="cell-text">报名时间：{{item.registrationTime}}</text>
+        </view>
+        <view class="info-cell" wx:if="{{item.checkinTime}}">
+          <text class="cell-icon">✓</text>
+          <text class="cell-text">签到时间：{{item.checkinTime}}</text>
+        </view>
+        <view class="info-cell" wx:if="{{item.cancelTime}}">
+          <text class="cell-icon">✗</text>
+          <text class="cell-text">取消时间：{{item.cancelTime}}</text>
+        </view>
+        <view class="info-cell" wx:if="{{item.checkinCode}}">
+          <text class="cell-icon">▦</text>
+          <text class="cell-text">签到码：{{item.checkinCode}}</text>
+        </view>
+      </view>
+
+      <view class="reg-actions">
+        <button class="btn-detail" size="mini" bindtap="goToActivity" data-id="{{item.activityId}}">查看活动</button>
+        <button class="btn-cancel" size="mini" wx:if="{{item.status === 1}}" bindtap="onCancel" data-id="{{item.id}}" data-activityid="{{item.activityId}}">取消报名</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!loading && registrations.length === 0}}">
+    <text class="empty-icon">📋</text>
+    <text class="empty-text">暂无报名记录</text>
+    <button class="btn-browse" type="primary" bindtap="goToActivities">浏览活动</button>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-state" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+</view>

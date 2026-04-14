@@ -1,0 +1,84 @@
+<view class="container">
+  <!-- Header -->
+  <view class="header">
+    <view class="header-left">
+      <view class="greeting">你好，{{isLoggedIn ? (userInfo.nickname || userInfo.username) : '游客'}}</view>
+      <view class="subtitle">{{isLoggedIn ? '欢迎回来' : '登录后享受更多功能'}}</view>
+    </view>
+    <view class="headerRight" bindtap="goToUserInfo">
+      <view wx:if="{{isLoggedIn}}">
+        <view class="loggedin">{{userAvatar}}</view>
+      </view>
+      <view wx:else>
+        <view class="guest">?</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Quick Stats (if logged in) -->
+  <view class="stats-card" wx:if="{{isLoggedIn}}">
+    <view class="stat-item">
+      <view class="stat-value">{{stats.myRegCount}}</view>
+      <view class="stat-label">已报名活动</view>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item" bindtap="goToActivities">
+      <view class="stat-value">{{stats.upcomingCount}}</view>
+      <view class="stat-label">即将开始</view>
+    </view>
+  </view>
+
+  <!-- Quick Actions -->
+  <view class="action-grid">
+    <view class="action-item primary" bindtap="goToActivities">
+      <view class="action-icon">🎯</view>
+      <view class="action-text">浏览活动</view>
+    </view>
+    <view class="action-item success" bindtap="goToPublish">
+      <view class="action-icon">📢</view>
+      <view class="action-text">发布活动</view>
+    </view>
+    <view class="action-item warning" bindtap="goToMyRegistrations">
+      <view class="action-icon">📋</view>
+      <view class="action-text">我的报名</view>
+    </view>
+    <view class="action-item info" bindtap="goToUserInfo">
+      <view class="action-icon">👤</view>
+      <view class="action-text">个人信息</view>
+    </view>
+  </view>
+
+  <!-- Recommended Activities -->
+  <view class="section" wx:if="{{recommendedActivities.length > 0}}">
+    <view class="section-header">
+      <view class="section-title">🌟 推荐活动</view>
+      <view class="section-more" bindtap="goToActivities">查看更多 ›</view>
+    </view>
+    <view class="activity-list">
+      <view class="activity-item" wx:for="{{recommendedActivities}}" wx:key="id" bindtap="goToActivityDetail" data-id="{{item.id}}">
+        <view class="activity-cover">
+          <image wx:if="{{item.coverImage}}" src="{{item.coverImage}}" mode="aspectFill" />
+          <view wx:else class="cover-placeholder">📷</view>
+        </view>
+        <view class="activity-info">
+          <view class="activity-title">{{item.title}}</view>
+          <view class="activity-meta">
+            <text>📍 {{item.location || '待定'}}</text>
+          </view>
+          <view class="activity-meta">
+            <text>📅 {{item.startTime}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Not logged in prompt -->
+  <view class="login-prompt" wx:if="{{!isLoggedIn}}">
+    <view class="prompt-text">登录后可报名活动、发布内容</view>
+    <button class="btn-login" bindtap="goToUserInfo">立即登录</button>
+  </view>
+
+  <!-- Logout button -->
+  <button class="btn-logout" type="warn" plain bindtap="onLogout" wx:if="{{isLoggedIn}}">退出登录</button>
+</view>

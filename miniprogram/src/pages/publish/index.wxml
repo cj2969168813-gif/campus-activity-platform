@@ -1,0 +1,110 @@
+<view class="container">
+  <view class="form-card">
+    <view class="form-title">活动信息</view>
+
+    <!-- 活动标题 -->
+    <view class="form-item">
+      <view class="form-label required">活动标题</view>
+      <input class="form-input" placeholder="请输入活动标题" value="{{formData.title}}" bindinput="onTitleInput" maxlength="50" />
+    </view>
+
+    <!-- 活动类型 -->
+    <view class="form-item">
+      <view class="form-label required">活动类型</view>
+      <picker mode="selector" range="{{typeOptions}}" range-key="label" value="{{typeIndex}}" bindchange="onTypeChange">
+        <view class="picker-value">
+          {{typeOptions[typeIndex].label}}
+          <text class="picker-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 活动简介 -->
+    <view class="form-item">
+      <view class="form-label required">活动简介</view>
+      <textarea class="form-textarea" placeholder="请输入活动简介（150字以内）" value="{{formData.summary}}" bindinput="onSummaryInput" maxlength="150" auto-height />
+    </view>
+
+    <!-- 活动详情 -->
+    <view class="form-item">
+      <view class="form-label">活动详情</view>
+      <textarea class="form-textarea" placeholder="请输入活动详细信息（选填）" value="{{formData.content}}" bindinput="onContentInput" maxlength="500" auto-height />
+    </view>
+
+    <!-- 活动地点 -->
+    <view class="form-item">
+      <view class="form-label required">活动地点</view>
+      <input class="form-input" placeholder="请输入活动地点" value="{{formData.location}}" bindinput="onLocationInput" />
+    </view>
+
+    <!-- 人数限制 -->
+    <view class="form-item">
+      <view class="form-label">人数限制</view>
+      <input class="form-input" type="number" placeholder="0或不填表示不限制" value="{{formData.maxParticipants}}" bindinput="onMaxParticipantsInput" />
+    </view>
+
+    <!-- 活动标签 -->
+    <view class="form-item">
+      <view class="form-label">活动标签</view>
+      <input class="form-input" placeholder="多个标签用逗号分隔，如：运动,健康,春季" value="{{formData.tags}}" bindinput="onTagsInput" />
+    </view>
+  </view>
+
+  <view class="form-card">
+    <view class="form-title">时间安排</view>
+
+    <!-- 报名开始时间 -->
+    <view class="form-item">
+      <view class="form-label">报名开始时间</view>
+      <picker mode="date" value="{{regStartDate}}" bindchange="onRegStartDateChange">
+        <view class="picker-value">
+          {{regStartDate}}
+          <text class="picker-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 报名结束时间 -->
+    <view class="form-item">
+      <view class="form-label">报名结束时间</view>
+      <picker mode="date" value="{{regEndDate}}" bindchange="onRegEndDateChange">
+        <view class="picker-value">
+          {{regEndDate}}
+          <text class="picker-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 活动开始时间 -->
+    <view class="form-item">
+      <view class="form-label">活动开始时间</view>
+      <picker mode="date" value="{{startDate}}" bindchange="onStartDateChange">
+        <view class="picker-value">
+          {{startDate}}
+          <text class="picker-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 活动结束时间 -->
+    <view class="form-item">
+      <view class="form-label">活动结束时间</view>
+      <picker mode="date" value="{{endDate}}" bindchange="onEndDateChange">
+        <view class="picker-value">
+          {{endDate}}
+          <text class="picker-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 发布按钮 -->
+  <view class="btn-area">
+    <view wx:if="{{!loading}}">
+      <button class="btn-publish" bindtap="onPublish">发布活动</button>
+    </view>
+    <view wx:if="{{loading}}">
+      <button class="publishing" disabled>发布中...</button>
+    </view>
+  </view>
+</view>

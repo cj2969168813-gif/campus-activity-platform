@@ -1,0 +1,97 @@
+<view class="container" wx:if="{{activity}}">
+  <view class="cover-section">
+    <image wx:if="{{activity.coverImage}}" src="{{activity.coverImage}}" mode="aspectFill" class="cover-img" />
+    <view wx:else class="cover-placeholder">📷</view>
+    <view class="cover-overlay">
+      <view class="activity-type">{{getTypeName(activity.activityType)}}</view>
+      <view class="activity-title">{{activity.title}}</view>
+    </view>
+  </view>
+
+  <view class="info-cards">
+    <view class="info-card">
+      <view class="info-icon">📍</view>
+      <view class="info-content">
+        <view class="info-label">地点</view>
+        <view class="info-value">{{activity.location || '待定'}}</view>
+      </view>
+    </view>
+    <view class="info-card">
+      <view class="info-icon">📅</view>
+      <view class="info-content">
+        <view class="info-label">时间</view>
+        <view class="info-value">{{activity.startTime}}</view>
+      </view>
+    </view>
+    <view class="info-card">
+      <view class="info-icon">👥</view>
+      <view class="info-content">
+        <view class="info-label">报名</view>
+        <view class="info-value">{{activity.currentParticipants}} / {{activity.maxParticipants === 0 ? '不限' : activity.maxParticipants}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">活动摘要</view>
+    <view class="section-content">{{activity.summary || '暂无摘要'}}</view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">活动详情</view>
+    <view class="section-content">{{activity.content || '暂无详情'}}</view>
+  </view>
+
+  <view class="section" wx:if="{{activity.tags}}">
+    <view class="section-title">活动标签</view>
+    <view class="tags-row">
+      <text class="tag" wx:for="{{activity.tags.split(',')}}" wx:key="index">{{item}}</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">报名信息</view>
+    <view class="reg-info">
+      <view class="reg-item">报名开始：{{activity.registrationStart || '未设置'}}</view>
+      <view class="reg-item">报名结束：{{activity.registrationEnd || '未设置'}}</view>
+    </view>
+  </view>
+
+  <!-- 报名状态指示 -->
+  <view class="reg-status-bar" wx:if="{{registrationStatus > 0}}">
+    <text class="status-icon">✓</text>
+    <text class="status-text">您已报名该活动</text>
+  </view>
+
+  <view wx:if="{{activity.status === 1}}">
+    <view class="action-bar">
+      <button wx:if="{{registrationStatus === 0}}" class="btn-register" type="primary" bindtap="onRegister">立即报名</button>
+      <button wx:if="{{registrationStatus === 1}}" class="registered" type="primary" disabled>已报名</button>
+      <button wx:if="{{registrationStatus === 2}}" class="registered" type="primary" disabled>已签到</button>
+      <button wx:if="{{registrationStatus === 3}}" class="btn-register" type="primary" bindtap="onRegister">重新报名</button>
+    </view>
+  </view>
+  <view wx:else>
+    <view class="action-bar">
+      <button class="btn-disabled" disabled>报名已截止</button>
+    </view>
+  </view>
+
+  <!-- 签到按钮（已报名状态显示） -->
+  <view wx:if="{{registrationStatus === 1}}">
+    <view class="checkinSection">
+      <button class="checkinBtn" bindtap="onCheckin" type="primary">签到</button>
+    </view>
+  </view>
+
+  <!-- 已签到状态显示 -->
+  <view wx:if="{{registrationStatus === 2}}">
+    <view class="checkedInSection">
+      <button class="checkedInBtn" type="default" disabled>已签到</button>
+    </view>
+  </view>
+</view>
+
+<view class="loading-container" wx:if="{{!activity && loading}}">
+  <text>加载中...</text>
+</view>

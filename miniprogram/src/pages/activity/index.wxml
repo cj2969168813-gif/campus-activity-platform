@@ -1,0 +1,40 @@
+<view class="container">
+  <view class="header-bar">
+    <view class="search-bar">
+      <text class="search-icon">🔍</text>
+      <input class="search-input" placeholder="搜索活动..." bindinput="onSearch" value="{{searchKey}}" />
+    </view>
+  </view>
+
+  <view class="category-tabs">
+    <view class="tab-item {{currentType === '' ? 'active' : ''}}" bindtap="onTabChange" data-type="">全部</view>
+    <view class="tab-item {{currentType === 'academic' ? 'active' : ''}}" bindtap="onTabChange" data-type="academic">学术讲座</view>
+    <view class="tab-item {{currentType === 'sports' ? 'active' : ''}}" bindtap="onTabChange" data-type="sports">体育运动</view>
+    <view class="tab-item {{currentType === 'art' ? 'active' : ''}}" bindtap="onTabChange" data-type="art">文艺活动</view>
+    <view class="tab-item {{currentType === 'volunteer' ? 'active' : ''}}" bindtap="onTabChange" data-type="volunteer">志愿服务</view>
+  </view>
+
+  <view class="activity-list">
+    <view class="activity-card" wx:for="{{activities}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+      <view class="card-cover">
+        <image wx:if="{{item.coverImage}}" src="{{item.coverImage}}" mode="aspectFill" class="cover-img" />
+        <view wx:else class="cover-placeholder">📷</view>
+        <view class="card-badge" wx:if="{{item.isRecommended === 1}}">推荐</view>
+      </view>
+      <view class="card-content">
+        <view class="card-title">{{item.title}}</view>
+        <view class="card-info">
+          <text class="info-item">📍 {{item.location || '待定'}}</text>
+          <text class="info-item">📅 {{item.startTime}}</text>
+        </view>
+        <view class="card-meta">
+          <view class="type-tag">{{getTypeName(item.activityType)}}</view>
+          <view class="participant-info">{{item.currentParticipants}} / {{item.maxParticipants === 0 ? '不限' : item.maxParticipants}}人</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="loading-tip" wx:if="{{loading}}">加载中...</view>
+  <view class="empty-tip" wx:if="{{!loading && activities.length === 0}}">暂无活动</view>
+</view>
