@@ -2,6 +2,7 @@ package com.example.admin.controller;
 
 import com.example.admin.common.BusinessException;
 import com.example.admin.common.PageResult;
+import com.example.admin.dto.RegistrationVO;
 import com.example.admin.common.Result;
 import com.example.admin.config.JwtProperties;
 import com.example.admin.dto.RegistrationDTO;
@@ -50,8 +51,11 @@ public class RegistrationController {
     }
 
     @GetMapping("/activity/{activityId}")
-    public Result<List<Registration>> activityRegistrations(@PathVariable Long activityId) {
-        return Result.success(registrationService.getActivityRegistrations(activityId));
+    public Result<PageResult<RegistrationVO>> activityRegistrations(
+            @PathVariable Long activityId,
+            @RequestParam(defaultValue = "1") int page,
+            @RequestParam(defaultValue = "20") int size) {
+        return Result.success(registrationService.getActivityRegistrationsWithAuth(activityId, page, size));
     }
 
     @PostMapping
