@@ -49,6 +49,44 @@
     </view>
   </view>
 
+  <!-- 组织者查看报名入口 -->
+  <view class="section" wx:if="{{activity && currentUserId && activity.organizerId === currentUserId}}">
+    <view class="section-title">管理功能</view>
+    <button class="reg-list-btn" bindtap="onViewRegistrations" type="primary">查看报名列表</button>
+  </view>
+
+  <!-- 报名列表弹窗 -->
+  <view wx:if="{{showRegList}}" class="reg-list-mask" bindtap="onCloseRegList">
+    <view class="reg-list-panel" catchtap="">
+      <view class="reg-list-header">
+        <text class="reg-list-title">报名列表</text>
+        <text class="reg-list-close" bindtap="onCloseRegList">✕</text>
+      </view>
+      <scroll-view scroll-y class="reg-list-scroll">
+        <view wx:if="{{regList.length === 0}}" class="reg-list-empty">暂无报名信息</view>
+        <view wx:else>
+          <view class="reg-item-row header-row">
+            <text class="reg-col">昵称</text>
+            <text class="reg-col">手机号</text>
+            <text class="reg-col">报名时间</text>
+            <text class="reg-col">状态</text>
+          </view>
+          <view wx:for="{{regList}}" wx:key="id" class="reg-item-row">
+            <text class="reg-col">{{item.nickname || '-'}}</text>
+            <text class="reg-col">{{item.phone || '-'}}</text>
+            <text class="reg-col">{{item.registrationTime}}</text>
+            <text class="reg-col">
+              <text wx:if="{{item.status === 1}}" class="status-tag primary">已报名</text>
+              <text wx:elif="{{item.status === 2}}" class="status-tag success">已签到</text>
+              <text wx:elif="{{item.status === 3}}" class="status-tag info">已取消</text>
+              <text wx:else class="status-tag">未知</text>
+            </text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
   <view class="section">
     <view class="section-title">报名信息</view>
     <view class="reg-info">
