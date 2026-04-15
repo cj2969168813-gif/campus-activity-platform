@@ -15,11 +15,16 @@ Page({
   data: {
     activity: null,
     registrationStatus: 0, // 0未报名 1已报名 2已签到 3已取消
-    loading: false
+    loading: false,
+    showRegList: false,
+    regList: [],
+    currentUserId: null
   },
 
   onLoad(options) {
     if (options.id) {
+      const userInfo = wx.getStorageSync('userInfo')
+      this.setData({ currentUserId: userInfo ? userInfo.userId : null })
       this.loadActivity(options.id)
       this.checkRegistration(options.id)
     }
@@ -120,6 +125,54 @@ Page({
         wx.showToast({ title: '扫码失败', icon: 'none' })
       }
     })
+  },
+
+  async onViewRegistrations() {
+    const activity = this.data.activity
+    if (!activity) return
+
+    const userInfo = wx.getStorageSync('userInfo')
+    if (!userInfo || !userInfo.userId) {
+      wx.showModal({
+        title: '提示',
+        content: '请先登录',
+        confirmText: '去登录',
+        success: (res) => {
+          if (res.confirm) {
+            wx.navigateTo({ url: '/pages/login/index' })
+          }
+        }
+      })
+      return
+    }
+
+    const token = wx.getStorageSync('token')
+    if (!token) {
+      wx.showToast({ title: '请先登录', icon: 'none' })
+      return
+    }
+
+    try {
+      const res = await wx.request({
+        url: `${getApp().globalData.apiBase}/registrations/activity/${activity.id}`,
+        method: 'GET',
+        header: { Authorization: `Bearer ${token}` }
+      })
+      if (res.data.code === 200) {
+        this.setData({
+          regList: res.data.data.records || [],
+          showRegList: true
+        })
+      } else {
+        wx.showToast({ title: res.data.message || '获取报名列表失败', icon: 'none' })
+      }
+    } catch (err) {
+      wx.showToast({ title: '获取报名列表失败', icon: 'none' })
+    }
+  },
+
+  onCloseRegList() {
+    this.setData({ showRegList: false })
   },
 
   async doScanCheckin(activityId, timestamp, signature) {
