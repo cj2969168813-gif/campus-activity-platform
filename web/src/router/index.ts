@@ -59,6 +59,12 @@ const routes: RouteRecordRaw[] = [
         name: 'Activity',
         component: () => import('@/views/campus/activity/index.vue'),
         meta: { title: '活动管理' }
+      },
+      {
+        path: 'campus/checkin',
+        name: 'Checkin',
+        component: () => import('@/views/campus/checkin/index.vue'),
+        meta: { title: '签到管理' }
       }
     ]
   }
