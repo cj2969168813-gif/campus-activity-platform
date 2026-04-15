@@ -38,3 +38,11 @@ export function getUserRegistrations(userId: number) {
     method: 'get'
   })
 }
+
+export function getActivityRegistrationList(activityId: number, page = 1, size = 20) {
+  return request({
+    url: `/registrations/activity/${activityId}`,
+    method: 'get',
+    params: { page, size }
+  })
+}
