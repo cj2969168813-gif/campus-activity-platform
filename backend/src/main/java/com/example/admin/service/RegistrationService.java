@@ -5,6 +5,7 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.admin.common.BusinessException;
 import com.example.admin.common.PageResult;
 import com.example.admin.dto.RegistrationDTO;
+import com.example.admin.dto.RegistrationVO;
 import com.example.admin.entity.Activity;
 import com.example.admin.entity.Registration;
 import com.example.admin.mapper.ActivityMapper;
@@ -47,6 +48,26 @@ public class RegistrationService {
 
     public List<Registration> getActivityRegistrations(Long activityId) {
         return registrationMapper.selectByActivityId(activityId);
+    }
+
+    public PageResult<RegistrationVO> getActivityRegistrationsWithAuth(Long activityId, int page, int size) {
+        // 1. 校验活动存在性
+        Activity activity = activityMapper.selectById(activityId);
+        if (activity == null) {
+            throw new BusinessException("活动不存在");
+        }
+
+        // 2. 权限校验：组织者或管理员可查看
+        Long currentUserId = getCurrentUserId();
+        if (!activity.getOrganizerId().equals(currentUserId) && !isAdmin()) {
+            throw new BusinessException("无权限查看该活动的报名列表");
+        }
+
+        // 3. 分页查询
+        int offset = (page - 1) * size;
+        List<RegistrationVO> list = registrationMapper.selectByActivityIdWithUser(activityId, offset, size);
+        int total = registrationMapper.countByActivityId(activityId);
+        return PageResult.of(total, list);
     }
 
     @Transactional
@@ -155,6 +176,15 @@ public class RegistrationService {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         LoginUser loginUser = (LoginUser) authentication.getPrincipal();
         return loginUser.getUserId();
+    }
+
+    private boolean isAdmin() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        if (authentication != null && authentication.getPrincipal() instanceof LoginUser) {
+            List<String> roles = ((LoginUser) authentication.getPrincipal()).getRoles();
+            return roles != null && roles.contains("ADMIN");
+        }
+        return false;
     }
 
     private String generateCheckinCode() {
