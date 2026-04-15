@@ -47,6 +47,7 @@
             <span>校园活动</span>
           </template>
           <el-menu-item index="/campus/activity">活动管理</el-menu-item>
+          <el-menu-item index="/campus/checkin">签到管理</el-menu-item>
         </el-sub-menu>
       </el-menu>
     </el-aside>
@@ -117,7 +118,8 @@ const menuMap: Record<string, string> = {
   '/system/dict': '字典管理',
   '/monitor/log': '操作日志',
   '/tool/generator': '代码生成',
-  '/campus/activity': '活动管理'
+  '/campus/activity': '活动管理',
+  '/campus/checkin': '签到管理'
 }
 
 const currentMenu = computed(() => menuMap[route.path])
