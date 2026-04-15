@@ -200,17 +200,16 @@
     <!-- 报名列表弹窗 -->
     <el-dialog v-model="regDialogVisible" title="报名列表" width="900px">
       <el-table :data="registrationList" border max-height="400">
-        <el-table-column prop="id" label="ID" width="80" />
-        <el-table-column prop="userId" label="用户ID" width="100" />
-        <el-table-column prop="registrationTime" label="报名时间" width="180" />
+        <el-table-column prop="username" label="用户名" width="120" />
+        <el-table-column prop="nickname" label="昵称" width="120" />
+        <el-table-column prop="phone" label="手机号" width="140" />
+        <el-table-column prop="registrationTime" label="报名时间" width="170" />
         <el-table-column prop="status" label="状态" width="100" align="center">
           <template #default="{ row }">
             <el-tag :type="getRegStatusType(row.status)">{{ getRegStatusLabel(row.status) }}</el-tag>
           </template>
         </el-table-column>
-        <el-table-column prop="checkinCode" label="签到码" show-overflow-tooltip />
-        <el-table-column prop="checkinTime" label="签到时间" width="180" />
-        <el-table-column prop="remarks" label="备注" show-overflow-tooltip />
+        <el-table-column prop="checkinTime" label="签到时间" width="170" />
       </el-table>
     </el-dialog>
   </div>
@@ -221,7 +220,7 @@ import { ref, reactive, onMounted } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Plus, Search } from '@element-plus/icons-vue'
 import { getActivityList, createActivity, updateActivity, deleteActivity } from '@/api/activity'
-import { getRegistrationList } from '@/api/registration'
+import { getActivityRegistrationList } from '@/api/registration'
 
 const tableData = ref<any[]>([])
 const dialogVisible = ref(false)
@@ -360,9 +359,10 @@ function handleView(row: any) {
 async function handleRegistrations(row: any) {
   currentActivity.value = row
   try {
-    const res: any = await getRegistrationList({ activityId: row.id })
+    const res: any = await getActivityRegistrationList(row.id)
     registrationList.value = res.data.records || []
-  } catch (error) {
+  } catch (error: any) {
+    ElMessage.error(error.message || '获取报名列表失败')
     registrationList.value = []
   }
   regDialogVisible.value = true
