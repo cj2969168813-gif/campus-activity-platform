@@ -69,8 +69,7 @@ public class AuthService {
             throw new BusinessException("用户名已存在");
         }
 
-        // Create user
-        dto.setPassword(passwordEncoder.encode(dto.getPassword()));
+        // Create user - password will be encoded in userService.create()
         dto.setNickname(dto.getNickname() != null ? dto.getNickname() : dto.getUsername());
         dto.setStatus(1);
         userService.create(dto);

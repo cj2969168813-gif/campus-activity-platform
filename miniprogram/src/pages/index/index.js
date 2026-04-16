@@ -78,7 +78,8 @@ Page({
       wx.navigateTo({ url: '/pages/login/index' })
       return
     }
-    wx.navigateTo({ url: '/pages/userinfo/index' })
+    // userinfo 是 tabBar 页面，必须用 switchTab
+    wx.switchTab({ url: '/pages/userinfo/index' })
   },
 
   goToPublish() {

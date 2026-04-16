@@ -4,7 +4,10 @@ function buildQueryString(data) {
   if (!data) return ''
   var parts = []
   for (var key in data) {
-    parts.push(encodeURIComponent(key) + '=' + encodeURIComponent(data[key]))
+    var value = data[key]
+    if (value !== undefined && value !== null && value !== '') {
+      parts.push(encodeURIComponent(key) + '=' + encodeURIComponent(value))
+    }
   }
   return parts.length > 0 ? '?' + parts.join('&') : ''
 }
@@ -22,7 +25,8 @@ function request(options) {
     var url = baseUrl + options.url
     var requestData = options.data
 
-    if (options.method === 'DELETE' && requestData) {
+    // 对于 GET/DELETE 请求，将数据作为查询参数
+    if ((options.method === 'GET' || options.method === 'DELETE') && requestData) {
       url = url + buildQueryString(requestData)
       requestData = undefined
     }

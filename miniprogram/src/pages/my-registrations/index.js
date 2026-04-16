@@ -40,7 +40,8 @@ Page({
 
     this.setData({ loading: true })
     try {
-      const res = await get('/registrations/user/' + userInfo.userId)
+      // 使用带活动详情的 API
+      const res = await get(`/registrations/user/${userInfo.userId}/with-activity`)
       let list = res.data || []
       // Filter by status if needed
       if (this.data.currentStatus) {

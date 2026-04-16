@@ -27,6 +27,7 @@ public class ActivityService {
 
     private final ActivityMapper activityMapper;
     private final JwtProperties jwtProperties;
+    private final RecommendService recommendService;
 
     public PageResult<Activity> list(int page, int size, String keyword, String type, Integer status) {
         Page<Activity> pageParam = new Page<>(page, size);
@@ -63,6 +64,9 @@ public class ActivityService {
             // Increment view count
             activity.setViewCount(activity.getViewCount() + 1);
             activityMapper.updateById(activity);
+
+            // Note: Behavior recording for views requires authenticated user
+            // This will be handled when userId is available from security context
         }
         return activity;
     }

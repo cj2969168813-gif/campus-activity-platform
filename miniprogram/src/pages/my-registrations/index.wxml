@@ -11,7 +11,7 @@
   <view class="reg-list" wx:if="{{registrations.length > 0}}">
     <view class="reg-card" wx:for="{{registrations}}" wx:key="id">
       <view class="reg-header">
-        <view class="reg-activity-title">{{item.activityTitle || '活动 #' + item.activityId}}</view>
+        <view class="reg-activity-title">{{item.title || '活动 #' + item.activityId}}</view>
         <view class="reg-status status-{{item.status}}">{{getStatusText(item.status)}}</view>
       </view>
 
@@ -36,7 +36,7 @@
 
       <view class="reg-actions">
         <button class="btn-detail" size="mini" bindtap="goToActivity" data-id="{{item.activityId}}">查看活动</button>
-        <button class="btn-cancel" size="mini" wx:if="{{item.status === 1}}" bindtap="onCancel" data-id="{{item.id}}" data-activityid="{{item.activityId}}">取消报名</button>
+        <button class="btn-cancel" size="mini" wx:if="{{item.status === 1}}" bindtap="onCancel" data-id="{{item.registrationId}}" data-activityid="{{item.activityId}}">取消报名</button>
       </view>
     </view>
   </view>

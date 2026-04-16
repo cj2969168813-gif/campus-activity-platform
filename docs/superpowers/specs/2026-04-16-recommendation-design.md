@@ -349,7 +349,7 @@ public String generateReason(Long userId, Activity activity) {
 mini-max:
   api-url: https://api.minimaxi.com/anthropic
   api-key: sk-cp-J_uVflHnPC1oyfjRJuNwtz7HGZQS3Je3y_kFTukMJmMKEu9JM6ni7SyQS2MEt36WzUPSA_-EbeE5_JLRQ0zteseONrp43fJ3Os1ZRyRuGHaafQnogIeYvhM
-  model: MiniMax-Text-01
+  model: MiniMax-M2.7
   timeout: 10000
 ```
 

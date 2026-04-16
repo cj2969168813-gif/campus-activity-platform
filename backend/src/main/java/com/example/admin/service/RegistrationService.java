@@ -6,6 +6,7 @@ import com.example.admin.common.BusinessException;
 import com.example.admin.common.PageResult;
 import com.example.admin.dto.RegistrationDTO;
 import com.example.admin.dto.RegistrationVO;
+import com.example.admin.dto.UserRegistrationVO;
 import com.example.admin.entity.Activity;
 import com.example.admin.entity.Registration;
 import com.example.admin.mapper.ActivityMapper;
@@ -27,6 +28,7 @@ public class RegistrationService {
     private final RegistrationMapper registrationMapper;
     private final ActivityMapper activityMapper;
     private final ActivityService activityService;
+    private final RecommendService recommendService;
 
     public PageResult<Registration> list(int page, int size, Long activityId, Long userId) {
         Page<Registration> pageParam = new com.baomidou.mybatisplus.extension.plugins.pagination.Page<>(page, size);
@@ -44,6 +46,10 @@ public class RegistrationService {
 
     public List<Registration> getUserRegistrations(Long userId) {
         return registrationMapper.selectByUserId(userId);
+    }
+
+    public List<UserRegistrationVO> getUserRegistrationsWithActivity(Long userId) {
+        return registrationMapper.selectUserRegistrationsWithActivity(userId);
     }
 
     public List<Registration> getActivityRegistrations(Long activityId) {
@@ -109,6 +115,9 @@ public class RegistrationService {
 
         // Update activity participants count
         activityService.updateParticipants(activityId, 1);
+
+        // 报名成功后记录行为
+        recommendService.recordBehavior(userId, activityId, "register", null);
     }
 
     @Transactional
@@ -149,6 +158,9 @@ public class RegistrationService {
         registration.setStatus(2);
         registration.setCheckinTime(LocalDateTime.now());
         registrationMapper.updateById(registration);
+
+        // 签到成功后记录行为
+        recommendService.recordBehavior(userId, activityId, "checkin", null);
     }
 
     @Transactional

@@ -3,6 +3,7 @@ package com.example.admin.controller;
 import com.example.admin.common.BusinessException;
 import com.example.admin.common.PageResult;
 import com.example.admin.dto.RegistrationVO;
+import com.example.admin.dto.UserRegistrationVO;
 import com.example.admin.common.Result;
 import com.example.admin.config.JwtProperties;
 import com.example.admin.dto.RegistrationDTO;
@@ -48,6 +49,11 @@ public class RegistrationController {
     @GetMapping("/user/{userId}")
     public Result<List<Registration>> userRegistrations(@PathVariable Long userId) {
         return Result.success(registrationService.getUserRegistrations(userId));
+    }
+
+    @GetMapping("/user/{userId}/with-activity")
+    public Result<List<UserRegistrationVO>> userRegistrationsWithActivity(@PathVariable Long userId) {
+        return Result.success(registrationService.getUserRegistrationsWithActivity(userId));
     }
 
     @GetMapping("/activity/{activityId}")
