@@ -168,10 +168,11 @@ CREATE TABLE IF NOT EXISTS c_activity_category (
 CREATE TABLE IF NOT EXISTS c_user_interest (
     id BIGINT PRIMARY KEY AUTO_INCREMENT COMMENT '主键ID',
     user_id BIGINT NOT NULL COMMENT '用户ID',
-    tag VARCHAR(50) NOT NULL COMMENT '兴趣标签',
+    interest_tag VARCHAR(50) NOT NULL COMMENT '兴趣标签',
     weight DOUBLE DEFAULT 1.0 COMMENT '权重',
+    source VARCHAR(20) DEFAULT 'behavior' COMMENT '来源: behavior/manual',
     update_time DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
-    UNIQUE KEY uk_user_tag (user_id, tag),
+    UNIQUE KEY uk_user_tag (user_id, interest_tag),
     INDEX idx_user (user_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='用户兴趣标签表';
 
