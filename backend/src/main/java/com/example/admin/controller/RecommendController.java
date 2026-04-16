@@ -2,6 +2,7 @@ package com.example.admin.controller;
 
 import com.example.admin.common.Result;
 import com.example.admin.dto.RecommendDTO;
+import com.example.admin.dto.RecommendResultVO;
 import com.example.admin.entity.Activity;
 import com.example.admin.service.RecommendService;
 import lombok.RequiredArgsConstructor;
@@ -21,6 +22,13 @@ public class RecommendController {
             @RequestParam Long userId,
             @RequestParam(required = false) Integer limit) {
         return Result.success(recommendService.getRecommendations(userId, limit));
+    }
+
+    @GetMapping("/enhanced")
+    public Result<List<RecommendResultVO>> getEnhancedRecommendations(
+            @RequestParam Long userId,
+            @RequestParam(required = false) Integer limit) {
+        return Result.success(recommendService.getEnhancedRecommendations(userId, limit));
     }
 
     @GetMapping("/similar/{activityId}")
